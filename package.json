@@ -1,0 +1,65 @@
+{
+  "name": "verify-all-pushed",
+  "version": "0.0.1",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest",
+    "clean-dist": "rimraf dist",
+    "generate-index": "node generate-index.js",
+    "prebuild": "run-p clean-dist generate-index",
+    "build": "tsc",
+    "lint": "tslint -p .",
+    "pretest": "rimraf .jest-cache",
+    "zarro": "zarro",
+    "prerelease": "run-s build lint test",
+    "release": "cross-env VERSION_INCREMENT_STRATEGY=minor run-s \"zarro release-npm\"",
+    "prerelease-beta": "run-s build lint test",
+    "release-beta": "cross-env BETA=1 VERSION_INCREMENT_STRATEGY=patch run-s \"zarro release-npm\"",
+    "start": "ts-node src/check-for-unpushed-code-cli.ts"
+  },
+  "keywords": [],
+  "author": {
+    "name": "Davyd McColl",
+    "email": "davydm@gmail.com"
+  },
+  "license": "BSD-3-Clause",
+  "description": "Point the tool at a base folder and it will traverse through it looking for git repos with unpushed/uncommitted changes",
+  "files": [
+    "dist/**/*",
+    "index.js",
+    "index.d.ts"
+  ],
+  "devDependencies": {
+    "@babel/preset-env": "^7.28.3",
+    "@faker-js/faker": "^9.9.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.3.0",
+    "@types/yargs": "^17.0.33",
+    "babel-jest": "^30.0.5",
+    "cross-env": "^10.0.0",
+    "expect-even-more-jest": "^1.21.0",
+    "filesystem-sandbox": "^1.31.0",
+    "jest": "^30.0.5",
+    "npm-run-all": "^4.1.5",
+    "rimraf": "^6.0.1",
+    "ts-jest": "^29.4.1",
+    "ts-node": "^10.9.2",
+    "tslint": "^5.20.1",
+    "typescript": "^5.9.2",
+    "yafs": "^1.48.0",
+    "zarro": "^1.202.0"
+  },
+  "dependencies": {
+    "exec-step": "^0.18.0",
+    "simple-git": "^3.28.0",
+    "yargs": "^18.0.0"
+  },
+  "bin": {
+    "verify-all-pushed": "./dist/verify-all-pushed-cli.js"
+  },
+  "homepage": "ssh://git@github.com/fluffynuts/verify-all-pushed",
+  "repository": {
+    "type": "git",
+    "url": "ssh://git@github.com/fluffynuts/verify-all-pushed"
+  }
+}
